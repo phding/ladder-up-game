@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ladder Up Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── HUD ── -->
+  <div id="hud">
+    <span id="money-display">$30</span>
+    <span id="world-display">World 1 — Easy</span>
+    <div id="progress-bar">
+      <div id="progress-fill"></div>
+    </div>
+    <button class="btn btn-sm btn-primary" id="map-btn" title="World Select">🗺 Worlds</button>
+  </div>
+
+  <!-- ── Boost Bar ── -->
+  <div id="boost-bar">
+    <button class="boost-btn" id="boost-btn-straight" title="Use Straight Boost">
+      <span class="boost-icon">➡️</span>
+      Straight
+      <span class="boost-count" id="boost-count-straight">0</span>
+    </button>
+    <button class="boost-btn" id="boost-btn-left" title="Use Left Piece">
+      <span class="boost-icon">↩️</span>
+      Left
+      <span class="boost-count" id="boost-count-left">0</span>
+    </button>
+    <button class="boost-btn" id="boost-btn-right" title="Use Right Piece">
+      <span class="boost-icon">↪️</span>
+      Right
+      <span class="boost-count" id="boost-count-right">0</span>
+    </button>
+    <div style="flex:1;text-align:right;font-size:12px;opacity:0.5;align-self:center;padding-right:4px;">
+      Click canvas to move
+    </div>
+  </div>
+
+  <!-- ── Game Canvas ── -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ── Shop Modal ── -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>🛒 Shop</h2>
+      <p>Buy boosts and upgrades to help on your journey!</p>
+      <div id="shop-items-grid" class="shop-items"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="shop-close-btn">Close Shop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Race Modal ── -->
+  <div id="race-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>🏁 Race!</h2>
+      <div id="race-progress-bar">
+        <div id="race-progress-fill"></div>
+      </div>
+      <div id="race-track">
+        <div class="racer" id="racer-player">🧑</div>
+        <div class="racer" id="racer-opponent">🤖</div>
+      </div>
+      <div id="race-result-text"></div>
+      <p style="opacity:0.5;font-size:13px;margin-top:8px;">Tap anywhere to collect your reward</p>
+    </div>
+  </div>
+
+  <!-- ── World Select Modal ── -->
+  <div id="world-select-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>🗺 Worlds</h2>
+      <p>Choose a world to play, or unlock new ones!</p>
+      <div id="world-cards-grid" class="world-cards"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="world-select-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Congrats Modal ── -->
+  <div id="congrats-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div id="congrats-fireworks">🎆</div>
+      <h2>You Did It!</h2>
+      <p>
+        You climbed through all 4 worlds and reached the top!<br>
+        <strong>Congratulations, Champion! 🏆</strong>
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-gold" id="replay-btn">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast Notification ── -->
+  <div id="toast"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
